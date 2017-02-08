@@ -4,7 +4,7 @@ Objasniti sto je scope u programiranju i kako funkcionira u Pythonu te cemu sluz
 
 Scope je najjednostavnije objasniti pomocu primjera, pa krenimo.
 
-1. zad  
+### 1. zad  
 ```python
 opseg = 12
 print(opseg)
@@ -12,7 +12,7 @@ print(opseg)
 
 Ispisuje `12`. To smo i ocekivali, ajmo dalje.
 
- 2. zad
+### 2. zad
 ```python
 def ispisi():
   opseg = 20
@@ -26,7 +26,7 @@ Ispisuje `20`.
 Definiriali smo variajblu `noviOpseg` u funkciji `ispisi` te ispisali vrijednost.  
 Sada nesto malo teze!
 
- 3. zad
+### 3. zad
 ```python
 def ispisi():
   opseg = 20
@@ -49,6 +49,7 @@ Scope je doseg vidljivost varijable. U nasem slucaju doseg(scope) varijable `ops
 
 Kako rijesiti sljedeci problem. Tako da funkcija vrati vrijednost.
 
+### 4. zad
 ```python
 def ispisi():
   noviOpseg = 20
@@ -66,6 +67,7 @@ kako smo i ocekivali.
 
 Sto kada iz funkcije pristupamo varijablama izvan funkcije. Hajd'mo vidjeti :)
 
+### 5. zad
 ```python
 opseg = 20
 
@@ -83,6 +85,7 @@ Zato sto je doseg varijable `opseg` kroz cijeli program i u svim funkcijama koje
 Sada malo tezi dio!
 Sto ce ispisati sljedeci komad koda?
 
+### 6. zad
 ```python
 opseg = 20
 
@@ -101,6 +104,7 @@ Ispisuje:
 
 Kada bismo htjeli da ispisuje dva puta po 30 trebat cemo koristiti kljucnu rijec `global`.
 
+### 7. zad
 ```python
 opseg = 20
 
@@ -126,6 +130,7 @@ I jos jedno pravilo (koje proizlazi iz prijasnjih). Jedna funkcija ne moze citat
 
 Primjeri:
 
+### 8. zad
 ```python
 def prva():
   opseg = 30
@@ -145,6 +150,7 @@ Ispisuje:
 
 ALI:
 
+### 9. zad
 ```python
 def prva():
   opseg = 30
@@ -163,6 +169,7 @@ Ispisuje:
 `30`  
 kao i 
 
+### 10. zad
 ```python
 opseg = 30
 
