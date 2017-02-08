@@ -37,11 +37,11 @@ ispisi()
 print(opseg)
 ```
 
-Ispisuje 
-`20` 
-`NameError: name 'opseg' is not defined`
-Ocekivali smo da ce se ispisati `20` dva puta. Sto se dogodilo?
-`print(opseg)` unutar funkcije `ispisi` ispise varijablu `opseg`, ali  
+Ispisuje  
+`20`  
+`NameError: name 'opseg' is not defined`  
+Ocekivali smo da ce se ispisati `20` dva puta. Sto se dogodilo?  
+`print(opseg)` unutar funkcije `ispisi` ispise varijablu `opseg`, ali   
 `print(opseg)` izvan funkcije `ispisi` "ne vidi" varijablu `noviOpseg` i baci error. Zasto?
 
 Zato sto varijabla unutar funckije nije vidljiva izvan funkcije.  
@@ -64,23 +64,117 @@ Sada se ispisuje
 `20`  
 kako smo i ocekivali.
 
-Sto kada iz funkcije pristupamo varijablama izvan funkcije. Hajdmo vidjeti :)
+Sto kada iz funkcije pristupamo varijablama izvan funkcije. Hajd'mo vidjeti :)
 
-
-
-
-
-
-Ovo radi, zasto?
- 2. zad
 ```python
-noviOpseg = 20
+opseg = 20
 
 def ispisi():
-  print(noviOpseg)
+  print(opseg)
   return
 
 ispisi()
 ```
 
-Ispisuje `20`. Opet ocekivano.
+Ispisuje `20`.   
+Kada ispisujemo unutar funkcije varijablu koja je definira vani nema problema :) Zasto?  
+Zato sto je doseg varijable `opseg` kroz cijeli program i u svim funkcijama koje su definirane u programu.
+
+Sada malo tezi dio!
+Sto ce ispisati sljedeci komad koda?
+
+```python
+opseg = 20
+
+def ispisi():
+  opseg = 30
+  print(opseg)
+  return
+
+ispisi()
+print(opseg)
+```
+
+Ispisuje:   
+`30`  
+`20`  
+
+Kada bismo htjeli da ispisuje dva puta po 30 trebat cemo koristiti kljucnu rijec `global`.
+
+```python
+opseg = 20
+
+def ispisi():
+  global opseg
+  opseg = 30
+  print(opseg)
+  return
+
+ispisi()
+print(opseg)
+```
+
+Ispisuje:   
+`30`  
+`30`  
+
+S kljucnom rijecju global omogucujemo koristenje varijabli koje nisu definirane u funkciji nego su definirane izvan nje. Ako ne definiramo kljucnu rijec global funkcija ce napraviti novu varijablu koja se isto zove i nju koristiti ne mjenjajuci varijablu koja se nalazi izvan funkcije.  
+Ovo pravilo vrijedi kod mjenjanja varijabli.  
+Kod ispisa ili pridruzivanja, funkcija prvo pokusa iskoristiti varijablu koja je definirana unutar funkcija, a ako ne postoji onda trazi izvan.
+
+I jos jedno pravilo (koje proizlazi iz prijasnjih). Jedna funkcija ne moze citati varijable druge funkcije (osim ako nisu jedna unutar druge).  
+
+Primjeri:
+
+```python
+def prva():
+  opseg = 30
+  print(opseg)
+  return
+
+def druga():
+  print(opseg)
+
+prva()
+druga()
+```
+
+Ispisuje:  
+`30`  
+`NameError: global name 'opseg' is not defined`
+
+ALI:
+
+```python
+def prva():
+  opseg = 30
+  print(opseg)
+  def druga():
+    print(opseg)
+    return
+  druga()
+  return
+
+prva()
+```
+
+Ispisuje:  
+`30`    
+`30`  
+kao i 
+
+```python
+opseg = 30
+
+def prva():
+  print(opseg)
+  def druga():
+    print(opseg)
+    return
+  druga()
+  return
+
+prva()
+```
+
+
