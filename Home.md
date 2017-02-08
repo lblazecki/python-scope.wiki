@@ -42,7 +42,7 @@ Ispisuje
 `NameError: name 'opseg' is not defined`  
 Ocekivali smo da ce se ispisati `20` dva puta. Sto se dogodilo?  
 `print(opseg)` unutar funkcije `ispisi` ispise varijablu `opseg`, ali   
-`print(opseg)` izvan funkcije `ispisi` "ne vidi" varijablu `noviOpseg` i baci error. Zasto?
+`print(opseg)` izvan funkcije `ispisi` "ne vidi" varijablu `opseg` i baci error. Zasto?
 
 Zato sto varijabla unutar funckije nije vidljiva izvan funkcije.  
 Scope je doseg vidljivost varijable. U nasem slucaju doseg(scope) varijable `opseg` je unutar funkcije `ispisi`.
@@ -155,9 +155,11 @@ ALI:
 def prva():
   opseg = 30
   print(opseg)
+
   def druga():
     print(opseg)
     return
+
   druga()
   return
 
@@ -175,13 +177,18 @@ opseg = 30
 
 def prva():
   print(opseg)
+
   def druga():
     print(opseg)
     return
+
   druga()
   return
 
 prva()
 ```
+
+Scope je doseg/vidljivost varijabli. Postoji globalni (koja ima doseg cijelog programa) i lokalni (koja ima doseg unutar jedne funckije). U lokalnom scope se mogu vidjeti varijable u globalnom, ali obrnuto ne ide.  
+Posebno za Python je da ako se iz lokalnog scope zeli promijeniti varijabla u globalnom, mora se koristiti kljucna rijec `global` da se definira da cemo mjenjati varijablu koja nije u trenutnom lokalnom scopeu.
 
 
