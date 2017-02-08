@@ -15,8 +15,8 @@ Ispisuje `12`. To smo i ocekivali, ajmo dalje.
  2. zad
 ```python
 def ispisi():
-  noviOpseg = 20
-  print(noviOpseg)
+  opseg = 20
+  print(opseg)
   return
 
 ispisi()
@@ -29,16 +29,42 @@ Sada nesto malo teze!
  3. zad
 ```python
 def ispisi():
-  noviOpseg = 20
-  print(noviOpseg)
+  opseg = 20
+  print(opseg)
   return
 
 ispisi()
-print(noviOpseg)
+print(opseg)
 ```
 
-Ispisuje `20` te onda `NameError: name 'noviOpseg' is not defined`.
+Ispisuje 
+`20` 
+`NameError: name 'opseg' is not defined`
+Ocekivali smo da ce se ispisati `20` dva puta. Sto se dogodilo?
+`print(opseg)` unutar funkcije `ispisi` ispise varijablu `opseg`, ali  
+`print(opseg)` izvan funkcije `ispisi` "ne vidi" varijablu `noviOpseg` i baci error. Zasto?
 
+Zato sto varijabla unutar funckije nije vidljiva izvan funkcije.  
+Scope je doseg vidljivost varijable. U nasem slucaju doseg(scope) varijable `opseg` je unutar funkcije `ispisi`.
+
+Kako rijesiti sljedeci problem. Tako da funkcija vrati vrijednost.
+
+```python
+def ispisi():
+  noviOpseg = 20
+  print(noviOpseg)
+  return noviOpseg
+
+vraceniOpseg = ispisi()
+print(vraceniOpseg)
+```
+
+Sada se ispisuje  
+`20`  
+`20`  
+kako smo i ocekivali.
+
+Sto kada iz funkcije pristupamo varijablama izvan funkcije. Hajdmo vidjeti :)
 
 
 
