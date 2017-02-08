@@ -12,7 +12,7 @@ print(opseg)
 
 Ispisuje `12`. To smo i ocekivali, ajmo dalje.
 
-2. zad
+ 2. zad
 ```python
 def ispisi():
   noviOpseg = 20
@@ -22,9 +22,31 @@ def ispisi():
 ispisi()
 ```
 
-Ispisuje `20`. Opet ocekivano.
+Ispisuje `20`.  
+Definiriali smo variajblu `noviOpseg` u funkciji `ispisi` te ispisali vrijednost.  
+Sada nesto malo teze!
 
-3. zad
+ 3. zad
+```python
+def ispisi():
+  noviOpseg = 20
+  print(noviOpseg)
+  return
+
+ispisi()
+print(noviOpseg)
+```
+
+Ispisuje `20` te onda `NameError: name 'noviOpseg' is not defined`.
+
+
+
+
+
+
+
+Ovo radi, zasto?
+ 2. zad
 ```python
 noviOpseg = 20
 
